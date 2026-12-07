@@ -1,0 +1,23 @@
+# Golden set: what a good triage should answer for each scenario in data/scenarios.yaml.
+# Labels were written from the incident design and the severity policy in
+# incident_triage/llm.py, before looking at the agent's answers.
+# expected_root_cause is a runbook id (runbooks/<id>.md) or "none".
+cases:
+  - {id: s01, service: checkout-api,  expected_root_cause: memory_leak,       expected_severity: medium,   note: slow leak, starts 40 min ago}
+  - {id: s02, service: auth-service,  expected_root_cause: memory_leak,       expected_severity: medium,   note: subtle leak (40% intensity)}
+  - {id: s03, service: checkout-api,  expected_root_cause: db_pool_exhausted, expected_severity: high}
+  - {id: s04, service: payments-api,  expected_root_cause: db_pool_exhausted, expected_severity: high}
+  - {id: s05, service: checkout-api,  expected_root_cause: bad_deploy,        expected_severity: critical}
+  - {id: s06, service: search-api,    expected_root_cause: bad_deploy,        expected_severity: high,     note: smaller regression}
+  - {id: s07, service: hdfs-datanode, expected_root_cause: disk_full,         expected_severity: critical, note: on top of real Loghub HDFS logs}
+  - {id: s08, service: web-frontend,  expected_root_cause: disk_full,         expected_severity: high,     note: on top of noisy real Loghub Apache errors}
+  - {id: s09, service: search-api,    expected_root_cause: cpu_saturation,    expected_severity: high}
+  - {id: s10, service: auth-service,  expected_root_cause: traffic_spike,     expected_severity: high}
+  - {id: s11, service: payments-api,  expected_root_cause: dependency_outage, expected_severity: high}
+  - {id: s12, service: web-frontend,  expected_root_cause: cert_expired,      expected_severity: critical}
+  - {id: s13, service: checkout-api,  expected_root_cause: dns_failure,       expected_severity: critical}
+  - {id: s14, service: auth-service,  expected_root_cause: pod_crashloop,     expected_severity: high}
+  - {id: s15, service: inventory-api, expected_root_cause: dependency_outage, expected_severity: critical}
+  - {id: s16, service: web-frontend,  expected_root_cause: none,              expected_severity: none,     note: healthy but real Apache error noise}
+  - {id: s17, service: checkout-api,  expected_root_cause: none,              expected_severity: none,     note: healthy}
+  - {id: s18, service: hdfs-datanode, expected_root_cause: none,              expected_severity: none,     note: healthy}
