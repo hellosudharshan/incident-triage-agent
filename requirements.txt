@@ -1,0 +1,15 @@
+# Runtime
+mcp==2.3.0
+anthropic==2.17.0
+fastapi==0.165.2
+uvicorn==0.55.0
+httpx==0.29.0
+pydantic==2.14.4
+python-dotenv==1.2.4
+PyYAML==6.0.4
+numpy==2.5.5
+scikit-learn==1.9.1
+faiss-cpu==1.16.1
+# Dev / CI
+pytest==9.2.0
+ruff==0.17.6
