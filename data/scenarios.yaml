@@ -1,0 +1,23 @@
+# Synthetic "worlds" for the MCP server. Each scenario optionally injects one
+# incident into one service. The agent never sees this file: it only sees what
+# the MCP tools return (logs, metrics, anomalies, runbooks).
+# Expected answers for evaluation live separately in eval/golden_set.yaml.
+scenarios:
+  - {id: s01, seed: 101, incident: {service: checkout-api, type: memory_leak, intensity: 1.0, start_minute: 80}}
+  - {id: s02, seed: 102, incident: {service: auth-service, type: memory_leak, intensity: 0.4, start_minute: 90}}
+  - {id: s03, seed: 103, incident: {service: checkout-api, type: db_pool_exhausted, intensity: 1.0}}
+  - {id: s04, seed: 104, incident: {service: payments-api, type: db_pool_exhausted, intensity: 1.3}}
+  - {id: s05, seed: 105, incident: {service: checkout-api, type: bad_deploy, intensity: 1.0}}
+  - {id: s06, seed: 106, incident: {service: search-api, type: bad_deploy, intensity: 0.4}}
+  - {id: s07, seed: 107, incident: {service: hdfs-datanode, type: disk_full, intensity: 1.0}}
+  - {id: s08, seed: 108, incident: {service: web-frontend, type: disk_full, intensity: 0.5}}
+  - {id: s09, seed: 109, incident: {service: search-api, type: cpu_saturation, intensity: 1.0}}
+  - {id: s10, seed: 110, incident: {service: auth-service, type: traffic_spike, intensity: 1.0}}
+  - {id: s11, seed: 111, incident: {service: payments-api, type: dependency_outage, intensity: 1.0}}
+  - {id: s12, seed: 112, incident: {service: web-frontend, type: cert_expired, intensity: 1.0}}
+  - {id: s13, seed: 113, incident: {service: checkout-api, type: dns_failure, intensity: 1.0}}
+  - {id: s14, seed: 114, incident: {service: auth-service, type: pod_crashloop, intensity: 1.0}}
+  - {id: s15, seed: 115, incident: {service: inventory-api, type: dependency_outage, intensity: 1.5}}
+  - {id: s16, seed: 116}  # healthy; web-frontend still has noisy real Apache errors
+  - {id: s17, seed: 117}  # healthy
+  - {id: s18, seed: 118}  # healthy
