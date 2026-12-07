@@ -9,7 +9,7 @@ from functools import cache
 
 from mcp.server.mcpserver import MCPServer
 
-from incident_triage import config, tools
+from incident_triage import config, rag, tools
 from incident_triage.data import build_world
 
 server = MCPServer(
@@ -43,6 +43,12 @@ def get_metrics(service: str, window: str = "30m") -> dict:
 def detect_anomalies(service: str) -> dict:
     """Rolling z-score anomaly detection on all metrics of a service."""
     return tools.detect_anomalies(world(), service)
+
+
+@server.tool()
+def search_runbooks(question: str, k: int = 3) -> dict:
+    """Retrieve the k most relevant runbooks (RAG over markdown runbooks)."""
+    return {"results": rag.search(question, k)}
 
 
 @server.tool()
