@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      LLM_PROVIDER: mock  # no API key needed
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Lint
+        run: ruff check .
+      - name: Tests
+        run: pytest -q
+      - name: Evaluation (mock mode, quality gate)
+        run: python -m eval.run_eval --min-root-cause-accuracy 0.9 --output eval-results.md
+      - name: Show eval results in the job summary
+        run: cat eval-results.md >> "$GITHUB_STEP_SUMMARY"
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t incident-triage-agent .
+      - name: Smoke test the container
+        run: |
+          docker run -d --name api -p 8000:8000 incident-triage-agent
+          for i in $(seq 1 30); do curl -sf localhost:8000/health && break; sleep 1; done
+          curl -sf -X POST localhost:8000/triage -H 'Content-Type: application/json' \
+            -d '{"service": "checkout-api", "scenario": "s05"}' | python -m json.tool
