@@ -6,7 +6,7 @@
 An **MCP-based AI agent** that watches application logs and metrics, detects incidents, finds the
 likely root cause using runbooks (**RAG**) and sends an alert with a suggested fix. An
 **evaluation suite** measures how good its answers are.
-
+ 
 All data is public ([Loghub](https://github.com/logpai/loghub) log samples) or synthetic.
 
 ## The problem
